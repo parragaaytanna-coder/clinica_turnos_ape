@@ -113,7 +113,12 @@ class ClinicaServicio:
             elif clave == "dia" and turno.dia.lower() == buscado:
                 resultados.append(turno)
             elif clave == "prioridad":
-                esperado = buscado in ("si", "sí", "true", "1", "prioritario", "prioritaria")
+                if buscado in ("s", "si", "sí", "true", "1", "prioritario", "prioritaria"):
+                    esperado = True
+                elif buscado in ("n", "no", "false", "0"):
+                    esperado = False
+                else:
+                    raise ValueError("Para 'prioridad' ingrese 's' (sí) o 'n' (no).")
                 if turno.atencion_prioritaria == esperado:
                     resultados.append(turno)
 

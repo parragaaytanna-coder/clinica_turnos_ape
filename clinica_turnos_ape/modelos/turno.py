@@ -41,6 +41,8 @@ class Turno:
         limpio = " ".join(str(valor).strip().split())
         if not limpio:
             raise ValueError("Los nombres del paciente no pueden estar vacíos.")
+        if not all(caracter.isalpha() or caracter.isspace() for caracter in limpio):
+            raise ValueError("Los nombres del paciente solo pueden contener letras y espacios.")
         self._nombres = limpio
 
     @property

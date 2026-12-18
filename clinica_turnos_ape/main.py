@@ -37,6 +37,15 @@ def leer_texto_no_vacio(mensaje: str) -> str:
             return texto
         print("Error: este campo no puede quedar vacío.")
 
+def leer_solo_letras(mensaje: str) -> str:
+    while True:
+        texto = " ".join(input(mensaje).strip().split())
+        if not texto:
+            print("Error: este campo no puede quedar vacío.")
+            continue
+        if all(caracter.isalpha() or caracter.isspace() for caracter in texto):
+            return texto
+        print("Error: ingrese solo letras y espacios (sin números ni símbolos).")
 
 def leer_especialidad_predefinida(servicio: ClinicaServicio) -> str:
     especialidades = servicio.especialidades
@@ -70,7 +79,7 @@ def opcion_registrar_turno(servicio: ClinicaServicio) -> None:
     print("Horarios disponibles:", ", ".join(servicio.horarios))
 
     cedula = leer_texto_no_vacio("Cédula del paciente: ")
-    nombres = leer_texto_no_vacio("Nombres y apellidos: ")
+    nombres = leer_solo_letras("Nombres y apellidos: ")
     edad = leer_entero_positivo("Edad (años): ", minimo=0, maximo=120)
     especialidad = leer_especialidad_predefinida(servicio)
     dia = leer_texto_no_vacio("Día del turno: ")
